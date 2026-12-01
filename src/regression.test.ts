@@ -119,11 +119,14 @@ describe("regression: checkAvailability (UI mapping) keeps verdict and messages 
     expect(d.issues[0].message).toContain("Start (12:00) must be earlier than end (11:00)");
   });
 
-  it("AC2 121 minutes -> Unavailable and the message states the duration", () => {
+  it("AC2 121 minutes -> Unavailable and the message states the limit and the next step", () => {
     const d = checkAvailability(lab, 11 * 60, 11 * 60 + 121, 8 * 60);
     expect(d.available).toBe(false);
     expect(d.issues).toEqual([
-      { code: "TOO_LONG", message: "Bookings can last at most 120 minutes. This request is 121 minutes." },
+      {
+        code: "TOO_LONG",
+        message: "Booking duration cannot exceed 120 minutes. Please choose a shorter time.",
+      },
     ]);
   });
 

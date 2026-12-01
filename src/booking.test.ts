@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { checkAvailability } from "./availability";
 import { canBook, intervalsOverlap, isTouching } from "./booking";
+import { ROOMS } from "./rooms";
 
 // Fresh fixture for every test.
 const makeInput = (over: Record<string, unknown> = {}) => ({
@@ -84,6 +86,21 @@ describe("canBook", () => {
       expect(canBook(input)).toBe(false);
       expect(JSON.stringify(input.bookings)).toBe(before);
     });
+  });
+});
+
+describe("AC2 duration feedback (Issues #1, #2)", () => {
+  it("a 121-minute request returns TOO_LONG with the specific user-friendly message", () => {
+    const room = ROOMS.find((r) => r.id === "lab-101")!;
+    // 11:00-13:01 is 121 minutes, free of bookings; now is 08:00 so the start is in the future.
+    const d = checkAvailability(room, 11 * 60, 11 * 60 + 121, 8 * 60);
+    expect(d.available).toBe(false);
+    expect(d.issues).toEqual([
+      {
+        code: "TOO_LONG",
+        message: "Booking duration cannot exceed 120 minutes. Please choose a shorter time.",
+      },
+    ]);
   });
 });
 

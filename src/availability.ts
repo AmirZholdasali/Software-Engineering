@@ -81,7 +81,7 @@ export function checkAvailability(room: Room, start: number, end: number, now: n
       case "TOO_LONG":
         return {
           code: v.code,
-          message: `Bookings can last at most ${MAX_BOOKING_MINUTES} minutes. This request is ${end - start} minutes.`,
+          message: `Booking duration cannot exceed ${MAX_BOOKING_MINUTES} minutes. Please choose a shorter time.`,
         };
       case "ROOM_BLOCKED":
         return {
